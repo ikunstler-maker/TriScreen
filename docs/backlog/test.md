@@ -1,14 +1,9 @@
 # Tests, results, history
-Source: audit 2026-11-24 (blocks А–Г). Block А = TEST-1.
+Source: audit 2026-11-24 (blocks А–Г). Block А = TEST-1, block Б = TEST-2.
 ## Next by plan
 1. ~~TEST-1 — Drive history safety (block А)~~ — done
-2. Block Б — answers loss during a test (needs owner approval: draft storage = new localStorage data)
-   - Reload / tab close / Back loses all answers; no `beforeunload`, no history/hash per tab (`switchTab`)
-   - Footer links (policy/terms/updates) open in same tab → answers lost on return via «На головну»
-   - «Очистити результати» (`resetForm`) and «Очистити тест» without confirmation
-   - PCL-5 Criterion A «Ні» silently deletes entered answers
-   - «Відкрити з історії» (`exportHistoryDay`): resets unsaved answers without prompt; sets date input to "YYYY-MM-DD HH:MM" (invalid → «Не вказано»); АУДИТ not restored; TMCQ saved as P-subscale only
-   - `clearTest('tmcq')` does not reset `tmcqServices`
+2. ~~TEST-2 — answers loss during a test (block Б)~~ — done (Zero Knowledge: memory only, warning instead of restore)
+   - Follow-up (high-risk, needs owner approval): save full TMCQ (all parts) to Drive history so it can be restored completely
 3. Block В — misleading results and texts
    - Untaken/incomplete tests show «Мінімальний / симптоми відсутні», PCL-5 «не підтверджено»; DES-II divides by 28 regardless of answered count; PHQ-9 difficulty pre-answered
    - Privacy policy: diaries' localStorage not mentioned; non-existent "Google session flag"; Google scripts + 2 Google Forms iframes load on every visit (not "only with consent"); Web Speech API in journal not disclosed; footer «нікуди не передаються»
