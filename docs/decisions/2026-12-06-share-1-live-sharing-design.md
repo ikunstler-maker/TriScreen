@@ -6,20 +6,23 @@
 | 2026-12-06 | STUN only (Cloudflare + Google), no TURN | No free TURN without registration; TURN credentials in code would break the no-secrets rule. Expected 10–25 % failed connections (worse on mobile data); UI suggests Wi-Fi / another network. |
 | 2026-12-06 | Both sender and viewer run in new `share.html` (+ same-origin JS), zero external resources | Security review: running the session in `index.html` would expose keys and session to Tailwind CDN, Google GSI/gapi, unpinned Chart.js. `index.html` puts the structured payload into `sessionStorage` and navigates the **same tab** to `share.html?mode=send` (its scripts unload); `share.html` reads and deletes the key at once. No window handle stays between the pages. History entries come from `testHistory` already loaded from Google Drive in `index.html`; `share.html` never loads gapi. Charts as inline SVG; severity bands in one shared module. |
 | 2026-12-06 | Confirmation code shown only to recipient; sender types it | Security review: if both screens show the code, "confirm" is one click and a link interceptor passes. Recipient reads code to sender by voice / in person (not in the messenger with the link). |
-| 2026-12-06 | Pending owner input | (1) separate high-risk approval before SHARE-2 code; SHARE-2 ships together with the confirmation code (former SHARE-3), never without it; (2) code length 4 vs 6 digits; (3) default content: scores only, item answers opt-in (proposed default, see Flow 2); (4) accept shared `github.io` origin vs custom domain (paid). |
+| 2026-12-06 | High-risk approval granted | Owner: «Дозволяю» (direct browser-to-browser transfer of results). SHARE-2 ships together with the confirmation code (former SHARE-3), never without it. |
+| 2026-12-06 | Confirmation code = 6 digits | Owner choice. Guess chance 1 in 1,000,000 with a single attempt. |
+| 2026-12-06 | User explicitly chooses content each time | Owner: a clear message asks «тільки підсумкові бали» or «повні відповіді»; nothing preselected. |
+| 2026-12-06 | Keep `ikunstler-maker.github.io`, no custom domain | Owner choice (no cost). Shared origin documented as part of the trust base. |
 
 ## Design (SHARE-1 output)
 
 ### Flow
 1. `index.html`: «Поділитися наживо» → payload into `sessionStorage`, same-tab navigation to `share.html?mode=send`, which reads and deletes it. History needs the user signed in to Google Drive in `index.html` first. Fresh 256-bit secret `s` per share, never reused.
-2. Sender picks wait time 5/15/30 min and what to include (scores; item answers only if ticked) → link `share.html#s=…` → copy / `navigator.share` **before** waiting → returns to tab.
+2. Sender picks wait time 5/15/30 min and what to include via an explicit choice, nothing preselected: «тільки підсумкові бали» or «повні відповіді» → link `share.html#s=…` → copy / `navigator.share` **before** waiting → returns to tab.
 3. Recipient opens link → consent screen «Відкрити сесію? Ваша IP-адреса стане видимою відправнику і технічним сервісам з'єднання» → joins. Bots/scanners that don't click never connect.
 4. Ephemeral ECDH; code appears **only on recipient screen**; recipient tells it to sender by voice/in person; sender types it. Mismatch or timeout → session destroyed, no retry.
 5. Sender sends encrypted payload; recipient acks; sender closes room and wipes key material. Opening the link again → «Активної сесії немає».
 
 ### Crypto (WebCrypto only)
 - `roomId = HKDF(s, "room")`; `s` (domain-separated) is Trystero `password` → SDP/ICE encrypted before relays. Verify in pinned version that trickle ICE is encrypted too.
-- Code: `code = HKDF(ECDH, transcript, "sas")` truncated to N decimal digits (N = 4 or 6, owner decides); ephemeral ECDH (X25519, P-256 fallback), commit-then-reveal (recipient sends `H(pkR)` first); transcript = both keys, both DTLS fingerprints, both peer IDs, algorithm ID, roomId.
+- Code: `code = HKDF(ECDH, transcript, "sas")` truncated to 6 decimal digits; ephemeral ECDH (X25519, P-256 fallback), commit-then-reveal (recipient sends `H(pkR)` first); transcript = both keys, both DTLS fingerprints, both peer IDs, algorithm ID, roomId.
 - Payload: AES-GCM, `kData = HKDF(ECDH ‖ s, transcript, "data")`, sent only after code match; counter nonces; chunk index, total and whole-payload hash in AAD.
 - Exactly two peers: both sides abort if a third peer appears at any time.
 
