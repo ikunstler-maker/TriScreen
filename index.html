@@ -2483,11 +2483,22 @@
             }
         }
 
-        // In-app Back/Forward: only the tab id goes into the history state object; the URL never changes
-        // (Zero Knowledge: no answers or test names in the URL, hash, query or history state).
+        // In-app Back/Forward. Zero Knowledge: the URL never changes and the history state holds only an
+        // opaque per-page token; the token → tab map lives in page memory, so after reload/session restore
+        // old entries reveal nothing (they fall back to the main page).
+        const navPageToken = Math.random().toString(36).slice(2, 10);
+        const navTabs = new Map();
+        let navSeq = 0;
+        function navTabFromState(state) {
+            const key = state && typeof state.triscreenNav === 'string' ? state.triscreenNav : null;
+            return key && navTabs.has(key) ? navTabs.get(key) : null;
+        }
         function pushTabHistory(tabId) {
             try {
-                if (!history.state || history.state.triscreenTab !== tabId) history.pushState({ triscreenTab: tabId }, '', location.href);
+                if (navTabFromState(history.state) === tabId) return;
+                const key = navPageToken + ':' + (++navSeq);
+                navTabs.set(key, tabId);
+                history.pushState({ triscreenNav: key }, '', location.href);
             } catch (_) { /* history API unavailable: tabs still work without Back support */ }
         }
 
@@ -4690,9 +4701,13 @@ thead { display: table-header-group; }
         }
 
         function confirmClearTest(testId) {
+            const filled = id => { const el = document.getElementById(id); return !!(el && String(el.value).trim()); };
             const hasAnswers = testId === 'pcl5'
                 ? (userState.pcl5CritA !== null || Object.keys(userState.pcl5).length > 0)
-                : isTestActive(testId);
+                : testId === 'tmcq'
+                    ? (isTestActive('tmcq') || ['tmcq-counselor-id', 'tmcq-session-duration'].some(filled)
+                        || Array.from(document.querySelectorAll('#tmcq-session-components input[type="checkbox"]')).some(c => c.checked))
+                    : isTestActive(testId);
             if (hasAnswers && !confirm('Очистити відповіді цього опитування?')) return;
             clearTest(testId);
         }
@@ -4713,12 +4728,21 @@ thead { display: table-header-group; }
             setTimeout(() => { skipUnloadGuardOnce = false; }, 1000);
         }, true);
 
-        try { history.replaceState({ triscreenTab: 'welcome' }, '', location.href); } catch (_) {}
+        try {
+            const initialKey = navPageToken + ':0';
+            navTabs.set(initialKey, 'welcome');
+            history.replaceState({ triscreenNav: initialKey }, '', location.href);
+        } catch (_) {}
         window.addEventListener('popstate', (e) => {
-            const tabId = (e.state && typeof e.state.triscreenTab === 'string' && document.getElementById(`content-${e.state.triscreenTab}`)) ? e.state.triscreenTab : 'welcome';
+            const stateTab = navTabFromState(e.state);
+            const tabId = stateTab && document.getElementById(`content-${stateTab}`) ? stateTab : 'welcome';
             if (typeof closeMethodologiesDropdown === 'function') closeMethodologiesDropdown();
-            const testsModal = document.getElementById('tests-modal');
-            if (testsModal && !testsModal.classList.contains('hidden')) toggleTestsModal();
+            const isOpen = id => { const el = document.getElementById(id); return !!(el && !el.classList.contains('hidden')); };
+            if (isOpen('tests-modal')) toggleTestsModal();
+            if (isOpen('donate-modal')) toggleDonateModal();
+            if (isOpen('feedback-modal')) toggleFeedbackModal();
+            if (isOpen('method-request-modal')) toggleMethodRequestModal();
+            if (isOpen('self-monitoring-modal')) closeSelfMonitoringModal();
             switchTab(tabId, true);
         });
 
