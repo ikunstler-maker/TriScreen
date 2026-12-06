@@ -5,6 +5,6 @@
 | Самоспостереження | journals: emotion journal + EntroLog | `emotion-journal.html`, `entrolog/` |
 | EntroLog | energy/resource balance diary | `entrolog/` |
 | Поділитися наживо | one-time live sharing of a result/history browser-to-browser | SHARE (planned) |
-| Код підтвердження | short authentication string (SAS) both sides compare before data is sent | SHARE (planned) |
+| Код підтвердження | short authentication string (SAS): shown only to the recipient, read aloud, typed by the sender before data is sent | SHARE (planned) |
 | Сервіс знайомства | public signaling relay that only passes encrypted connection setup messages | SHARE (planned) |
 | Zero Knowledge | no intermediary (site, relay, STUN) can read shared data or keys | SHARE (planned) |
