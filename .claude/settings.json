@@ -5,6 +5,8 @@
       "Read(./entrolog/assets/**)",
       "Read(./node_modules/**)",
       "Read(./dist/**)",
+      "Read(./build/**)",
+      "Read(./.next/**)",
       "Read(./package-lock.json)",
       "Read(./**/*.png)",
       "Read(./**/*.jpg)",
