@@ -433,7 +433,7 @@
 
             <!-- Дві кнопки дії респондента: Очистити результати та Зберегти в історію -->
             <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-3 sm:gap-4">
-                <button type="button" onclick="resetForm()" class="min-w-0 py-2.5 px-3 bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700/80 rounded-xl transition flex items-center justify-center gap-2.5 sm:gap-3 group shadow-sm">
+                <button type="button" onclick="confirmResetForm()" class="min-w-0 py-2.5 px-3 bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700/80 rounded-xl transition flex items-center justify-center gap-2.5 sm:gap-3 group shadow-sm">
                     <!-- iconmonstr-trash-can-lined -->
                     <svg class="w-5 h-5 sm:w-6 sm:h-6 text-rose-500 dark:text-rose-400 flex-shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M9 19c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm4 0c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm4 0c0 .552-.448 1-1 1s-1-.448-1-1v-10c0-.552.448-1 1-1s1 .448 1 1v10zm5-17v2h-20v-2h5.711c.9 0 1.631-1.099 1.631-2h5.315c0 .901.73 2 1.631 2h5.712zm-3 4v16h-14v-16h-2v18h18v-18h-2z"/>
@@ -666,7 +666,7 @@
                     <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Тест на тривожність (GAD-7)</h2>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('gad7')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('gad7')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Період: останні 2 тижні</span>
                         </div>
                     </div>
@@ -716,7 +716,7 @@
                     <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Шкала ПТСР PCL-5 (згідно з DSM-5)</h2>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('pcl5')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('pcl5')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Період: минулий місяць</span>
                         </div>
                     </div>
@@ -791,7 +791,7 @@
                     <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Опитувальник стан здоров'я (PHQ-9)</h2>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('phq9')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('phq9')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Період: останні 2 тижні</span>
                         </div>
                     </div>
@@ -851,7 +851,7 @@
                     <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Шкала дисоціативних переживань (DES-II)</h2>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('des2')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('des2')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Повсякденне життя</span>
                         </div>
                     </div>
@@ -901,7 +901,7 @@
                     <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Список життєвих подій (LEC-5) by CETA</h2>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('lec5')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('lec5')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Життєвий досвід</span>
                         </div>
                     </div>
@@ -954,7 +954,7 @@
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Trauma and Mental Health Checklist/Questionnaire</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('tmcq')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('tmcq')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Період: останній тиждень</span>
                         </div>
                     </div>
@@ -1059,7 +1059,7 @@
                     <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Тест визначення ризиків вживання алкоголю (АУДИТ / AUDIT)</h2>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="clearTest('audit')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
+                            <button type="button" onclick="confirmClearTest('audit')" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition">🧹 Очистити тест</button>
                             <span class="bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 text-xs px-3 py-1 rounded-full font-semibold border border-sky-200 dark:border-sky-800">Період: останні 12 місяців</span>
                         </div>
                     </div>
@@ -1960,9 +1960,9 @@
                 </div>
                 <div class="flex-1">
                     <h5 class="font-bold text-slate-800 dark:text-slate-200 mb-1.5 flex flex-wrap gap-x-4 gap-y-1">
-                        <a href="privacy-policy.html" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">Політика конфіденційності</a>
+                        <a href="privacy-policy.html" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">Політика конфіденційності</a>
                         <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
-                        <a href="terms-of-use.html" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">Правила користування</a>
+                        <a href="terms-of-use.html" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">Правила користування</a>
                         <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
                         <a href="emotion-journal.html" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4">Щоденник емоцій</a>
                         <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
@@ -1982,7 +1982,7 @@
                     <p class="font-medium text-slate-700 dark:text-slate-300">Розробник: <span class="font-semibold text-slate-900 dark:text-white">Елайджа Кюнстлер (Elijah Künstler)</span></p>
                     <p class="text-slate-500 italic">Створено: 28.08.2026 за допомогою Gemini.</p>
                     <p class="text-slate-500 italic pt-0.5">
-    <a href="updates.html" class="inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 font-semibold underline underline-offset-4 decoration-sky-300 dark:decoration-sky-700 hover:decoration-sky-500 transition-colors not-italic" title="Відкрити журнал релізів TriScreen">
+    <a href="updates.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 font-semibold underline underline-offset-4 decoration-sky-300 dark:decoration-sky-700 hover:decoration-sky-500 transition-colors not-italic" title="Відкрити журнал релізів TriScreen">
         <span>📜 Переглянути історію оновлень</span>
         <svg class="w-3.5 h-3.5 transform transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
     </a>
@@ -2483,8 +2483,29 @@
             }
         }
 
-        function switchTab(tabId) {
+        // In-app Back/Forward. Zero Knowledge: the URL never changes and the history state holds only an
+        // opaque per-page token; the token → tab map lives in page memory, so after reload/session restore
+        // old entries reveal nothing (they fall back to the main page).
+        const navPageToken = Math.random().toString(36).slice(2, 10);
+        const navTabs = new Map();
+        let navSeq = 0;
+        function navTabFromState(state) {
+            const key = state && typeof state.triscreenNav === 'string' ? state.triscreenNav : null;
+            return key && navTabs.has(key) ? navTabs.get(key) : null;
+        }
+        function pushTabHistory(tabId) {
+            try {
+                if (navTabFromState(history.state) === tabId) return;
+                const key = navPageToken + ':' + (++navSeq);
+                navTabs.set(key, tabId);
+                history.pushState({ triscreenNav: key }, '', location.href);
+            } catch (_) { /* history API unavailable: tabs still work without Back support */ }
+        }
+
+        function switchTab(tabId, fromHistory = false) {
+            const tabChanged = tabId !== currentActiveTab;
             currentActiveTab = tabId;
+            if (tabChanged && !fromHistory) pushTabHistory(tabId);
             const contentTabs = ['welcome', 'gad7', 'pcl5', 'phq9', 'des2', 'lec5', 'tmcq', 'audit', 'results', 'history'];
             
             contentTabs.forEach(t => {
@@ -2643,6 +2664,7 @@
             if (testId === 'pcl5') {
                 userState.pcl5 = {};
                 userState.pcl5CritA = null;
+                document.querySelectorAll('input[name="pcl5-crit-a"]').forEach(r => { r.checked = false; });
                 document.getElementById('lbl-pcl5-yes').className = "flex-1 p-3 rounded-xl border border-sky-200 dark:border-sky-800 cursor-pointer bg-white dark:bg-slate-900 text-center font-semibold hover:bg-sky-50 dark:hover:bg-sky-900/30 transition";
                 document.getElementById('lbl-pcl5-no').className = "flex-1 p-3 rounded-xl border border-sky-200 dark:border-sky-800 cursor-pointer bg-white dark:bg-slate-900 text-center font-semibold hover:bg-sky-50 dark:hover:bg-sky-900/30 transition";
                 document.getElementById('pcl5-questions-wrapper').classList.add('hidden');
@@ -2657,7 +2679,7 @@
             if (testId === 'des2') { userState.des2 = {}; renderDES2Form(); }
             if (testId === 'lec5') { userState.lec5 = {}; renderLEC5Form(); }
             if (testId === 'tmcq') {
-                userState.tmcqP = {}; userState.tmcqSU = {}; userState.tmcqSafety = {};
+                userState.tmcqP = {}; userState.tmcqSU = {}; userState.tmcqSafety = {}; userState.tmcqServices = {};
                 renderTMCQForm(); renderTMCQStaticForm(); renderTMCQServices();
             }
 
@@ -2704,8 +2726,7 @@
                 lblNo.classList.remove('bg-white', 'dark:bg-slate-900');
                 lblYes.classList.remove('bg-sky-50', 'border-sky-500', 'text-sky-900', 'dark:bg-sky-900/30', 'dark:text-sky-300');
                 lblYes.classList.add('bg-white', 'dark:bg-slate-900');
-                userState.pcl5 = {};
-                renderPCL5Form();
+                // Answers are kept in memory (hidden and not counted while Criterion A = «Ні»)
             }
             updateProgressCounters();
             updateInlineResults();
@@ -3821,7 +3842,7 @@ thead { display: table-header-group; }
             if(pcl5Tbody) {
                 pcl5Tbody.innerHTML = '';
                 PCL5_QUESTIONS.forEach((q, idx) => {
-                    const val = userState.pcl5[idx] !== undefined ? userState.pcl5[idx] : null;
+                    const val = (userState.pcl5CritA === 'yes' && userState.pcl5[idx] !== undefined) ? userState.pcl5[idx] : null;
                     const optObj = val !== null ? PCL5_OPTIONS.find(o => o.value === val) : null;
                     const tr = document.createElement('tr');
                     tr.innerHTML = `<td class="py-2.5 px-3 font-bold text-slate-500 dark:text-slate-400">${idx + 1}</td><td class="py-2.5 px-3 dark:text-slate-200">${q}</td><td class="py-2.5 px-3 font-medium ${val === null ? 'text-slate-400 dark:text-slate-500 italic' : 'text-slate-800 dark:text-slate-300'}">${optObj ? optObj.text : 'Не відповідав(ла)'}</td>`;
@@ -4663,6 +4684,68 @@ thead { display: table-header-group; }
             return false;
         }
 
+        // Anything the user typed or chose that lives only in page memory and would be lost on exit/clear
+        function hasUnsavedInput() {
+            if (['gad7', 'pcl5', 'phq9', 'des2', 'lec5', 'tmcq', 'audit'].some(id => isTestActive(id))) return true;
+            if (userState.pcl5CritA !== null || Object.keys(userState.pcl5).length > 0) return true;
+            const filled = id => { const el = document.getElementById(id); return !!(el && String(el.value).trim()); };
+            if (['patient-name', 'patient-dob', 'patient-gender', 'patient-gender-custom', 'tmcq-counselor-id', 'tmcq-session-duration'].some(filled)) return true;
+            if (Array.from(document.querySelectorAll('input[name="patient-sex"]')).some(r => r.checked)) return true;
+            return Array.from(document.querySelectorAll('#tmcq-session-components input[type="checkbox"]')).some(c => c.checked);
+        }
+
+        // Buttons «Очистити результати» / «Очистити тест»: ask before erasing (resetForm/clearTest stay silent for programmatic use)
+        function confirmResetForm() {
+            if (hasUnsavedInput() && !confirm('Очистити відповіді всіх опитувань? Цю дію неможливо скасувати.')) return;
+            resetForm();
+        }
+
+        function confirmClearTest(testId) {
+            const filled = id => { const el = document.getElementById(id); return !!(el && String(el.value).trim()); };
+            const hasAnswers = testId === 'pcl5'
+                ? (userState.pcl5CritA !== null || Object.keys(userState.pcl5).length > 0)
+                : testId === 'tmcq'
+                    ? (isTestActive('tmcq') || ['tmcq-counselor-id', 'tmcq-session-duration'].some(filled)
+                        || Array.from(document.querySelectorAll('#tmcq-session-components input[type="checkbox"]')).some(c => c.checked))
+                    : isTestActive(testId);
+            if (hasAnswers && !confirm('Очистити відповіді цього опитування?')) return;
+            clearTest(testId);
+        }
+
+        // Protection from accidental exit: the browser shows its own «Leave site?» dialog
+        let skipUnloadGuardOnce = false;
+        window.addEventListener('beforeunload', (e) => {
+            if (skipUnloadGuardOnce) { skipUnloadGuardOnce = false; return; }
+            if (!hasUnsavedInput()) return;
+            e.preventDefault();
+            e.returnValue = '';
+        });
+        // mailto:/tel: links do not leave the page, so they must not trigger the guard
+        document.addEventListener('click', (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"], a[href^="tel:"]') : null;
+            if (!a) return;
+            skipUnloadGuardOnce = true;
+            setTimeout(() => { skipUnloadGuardOnce = false; }, 1000);
+        }, true);
+
+        try {
+            const initialKey = navPageToken + ':0';
+            navTabs.set(initialKey, 'welcome');
+            history.replaceState({ triscreenNav: initialKey }, '', location.href);
+        } catch (_) {}
+        window.addEventListener('popstate', (e) => {
+            const stateTab = navTabFromState(e.state);
+            const tabId = stateTab && document.getElementById(`content-${stateTab}`) ? stateTab : 'welcome';
+            if (typeof closeMethodologiesDropdown === 'function') closeMethodologiesDropdown();
+            const isOpen = id => { const el = document.getElementById(id); return !!(el && !el.classList.contains('hidden')); };
+            if (isOpen('tests-modal')) toggleTestsModal();
+            if (isOpen('donate-modal')) toggleDonateModal();
+            if (isOpen('feedback-modal')) toggleFeedbackModal();
+            if (isOpen('method-request-modal')) toggleMethodRequestModal();
+            if (isOpen('self-monitoring-modal')) closeSelfMonitoringModal();
+            switchTab(tabId, true);
+        });
+
         function setUserResultsFilter(mode) {
             currentResultsFilter = mode;
             applyResultsFilterAndOrder();
@@ -4860,8 +4943,11 @@ thead { display: table-header-group; }
         function exportHistoryDay(dateStr) {
             const dayTests = getDisplayHistory().filter(t => t.date === dateStr);
             if (dayTests.length === 0) return;
+            if (hasUnsavedInput() && !confirm('Відкрити записи з історії? Поточні незбережені відповіді буде замінено.')) return;
             resetForm(); // Очищаємо поточні дані
-            document.getElementById('assessment-date').value = dateStr;
+            // Entry date is "YYYY-MM-DD HH:MM" (or legacy "YYYY-MM-DD"); the date input takes only the date part
+            const datePart = String(dateStr).slice(0, 10);
+            document.getElementById('assessment-date').value = /^\d{4}-\d{2}-\d{2}$/.test(datePart) ? datePart : '';
             
             // Завантажуємо відповіді з історії назад у пам'ять
             // Validated copy: editing the form later must not change the history entry
@@ -4873,10 +4959,18 @@ thead { display: table-header-group; }
                 if (test.test === 'DES-II') userState.des2 = answers;
                 if (test.test === 'LEC-5') userState.lec5 = answers;
                 if (test.test === 'TMCQ') userState.tmcqP = answers;
+                if (test.test === 'АУДИТ' || test.test === 'AUDIT') userState.audit = answers;
             });
             
             // Оновлюємо інтерфейс
-            renderGAD7Form(); renderPCL5Form(); renderPHQ9Form(); renderDES2Form(); renderLEC5Form(); renderTMCQForm();
+            renderGAD7Form(); renderPCL5Form(); renderPHQ9Form(); renderDES2Form(); renderLEC5Form(); renderTMCQForm(); renderAUDITForm();
+            if (dayTests.some(t => t.test === 'PCL-5')) {
+                const critYes = document.querySelector('input[name="pcl5-crit-a"][value="yes"]');
+                if (critYes) critYes.checked = true;
+                setPCL5CritA('yes');
+            }
+            updateProgressCounters();
+            updateInlineResults();
             calculateAndShowResults();
             
             // Ставимо галочки лише на ті тести, які були пройдені в цей день
@@ -4885,7 +4979,7 @@ thead { display: table-header-group; }
                 if (el) {
                     el.checked = dayTests.some(t => {
                         let name = t.test.toLowerCase().replace('-', '');
-                        return name === id || (t.test === 'DES-II' && id === 'des2');
+                        return name === id || (t.test === 'DES-II' && id === 'des2') || ((t.test === 'АУДИТ' || t.test === 'AUDIT') && id === 'audit');
                     });
                 }
             });
@@ -4893,6 +4987,8 @@ thead { display: table-header-group; }
             
             switchTab('results');
             setTimeout(() => { document.getElementById('dashboard-summary').scrollIntoView({ behavior: 'smooth' }); }, 100);
+            // History keeps only the TMCQ P-subscale, so the rest of TMCQ must be filled again
+            if (dayTests.some(t => t.test === 'TMCQ')) showHistoryToast('TMCQ: з історії відновлено лише частину відповідей (шкала P); інші частини потрібно заповнити знову.', 'info');
         }
 
         /* --- КЕРУВАННЯ МЕНЮ «МЕТОДИКИ» ТА ВІКНАМИ --- */
